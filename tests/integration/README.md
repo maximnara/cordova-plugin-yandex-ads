@@ -47,6 +47,6 @@ Appium сохраняет скриншоты и XML нативного инте�
 
 Ошибки загрузки с корректными demo ID, отсутствующие callbacks/события, падения и таймауты делают прогон неуспешным. Они не превращаются в skips или passes, повторной загрузки для скрытия ошибки нет.
 
-[Workflow](../../.github/workflows/integration.yml) запускает Android на API 35 и iOS на macOS 26. Запуск предусмотрен в pull request, при push в `master`/`main` и вручную. При ручном запуске можно указать regex имён сценариев. Артефакты сохраняются и при ошибке, секреты и production ad IDs не нужны.
+[Workflow](../../.github/workflows/integration.yml) запускает Android на API 35 и iOS на симуляторе с Xcode 27.2 (образ `xcode-27`). Запуск предусмотрен в pull request, при push в `master`/`main` и вручную. При ручном запуске можно указать regex имён сценариев. Артефакты сохраняются и при ошибке, секреты и production ad IDs не нужны.
 
 `npm run test:install -- android|ios` отдельно проверяет установку, переустановку и нативную сборку с неизменным `config.xml` приложения. Для переустановки на Cordova iOS 8.2.0 нужен CocoaPods 1.16+, поскольку при удалении плагина Cordova создаёт пустой `Podfile`.

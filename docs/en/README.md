@@ -39,7 +39,7 @@ This plugin uses Yandex Mobile Ads **8.8.0** on Android and **8.8.1** on iOS.
 | Platform | Requirements |
 | --- | --- |
 | Android | Cordova Android 15+ and its standard Android SDK, JDK, and Gradle toolchain |
-| iOS | Cordova iOS 8.2.0+, iOS 15+, Xcode with Swift Package Manager (Xcode 26.2+ recommended) |
+| iOS | Cordova iOS 8.2.0+, iOS 15+, Swift Package Manager (Xcode 27.2 recommended) |
 
 Use Cordova CLI 13+ and a supported Node.js version. The plugin enables Kotlin using the version provided by Cordova and configures the iOS deployment target automatically. No application build preferences or helper scripts are needed for a new project.
 

@@ -39,7 +39,7 @@ cordova plugin add cordova-plugin-yandex-ads
 | Платформа | Требования |
 | --- | --- |
 | Android | Cordova Android 15+ и стандартное окружение этой платформы: Android SDK, JDK и Gradle |
-| iOS | Cordova iOS 8.2.0+, iOS 15+, Xcode со Swift Package Manager (рекомендуется Xcode 26.2+) |
+| iOS | Cordova iOS 8.2.0+, iOS 15+, Swift Package Manager (рекомендуется Xcode 27.2) |
 
 Используйте Cordova CLI 13+ и поддерживаемую версию Node.js. Плагин сам подключает Kotlin версии, поставляемой с Cordova, и настраивает deployment target iOS. Для нового проекта не нужны дополнительные build preferences или вспомогательные скрипты приложения.
 
