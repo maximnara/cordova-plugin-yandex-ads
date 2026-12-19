@@ -75,6 +75,8 @@ jobs:
         if: matrix.platform == 'ios'
         run: |
           xcodebuild -version
+          swift --version
+          # cordova-ios 8.2.0 creates an empty Podfile during plugin removal.
           pod --version
 
       - name: Install test dependencies
@@ -114,3 +116,4 @@ jobs:
             ${{ runner.temp }}/yandex-cordova-install-*/app/platforms/android/app/build/outputs/apk/debug/*.apk
             ${{ runner.temp }}/yandex-cordova-install-*/app/platforms/android/app/build/reports/**
             ${{ runner.temp }}/yandex-cordova-install-*/app/platforms/ios/Podfile*
+            ${{ runner.temp }}/yandex-cordova-install-*/app/platforms/ios/App.xcworkspace/xcshareddata/swiftpm/Package.resolved

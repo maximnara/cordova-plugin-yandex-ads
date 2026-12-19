@@ -34,14 +34,20 @@ cordova plugin add cordova-plugin-yandex-ads
 
 ## Requirements
 
-This plugin uses Yandex Mobile Ads **8.6.0** on Android and iOS.
+This plugin uses Yandex Mobile Ads **8.8.0** on Android and **8.8.1** on iOS.
 
 | Platform | Requirements |
 | --- | --- |
 | Android | Cordova Android 15+ and its standard Android SDK, JDK, and Gradle toolchain |
-| iOS | Cordova iOS 7.0.1+ (8.x recommended), iOS 15+, Xcode 26.2+ recommended, CocoaPods |
+| iOS | Cordova iOS 8.2.0+, iOS 15+, Xcode with Swift Package Manager (Xcode 26.2+ recommended) |
 
 Use Cordova CLI 13+ and a supported Node.js version. The plugin enables Kotlin using the version provided by Cordova and configures the iOS deployment target automatically. No application build preferences or helper scripts are needed for a new project.
+
+On Android the plugin adds [Yandex's Maven repository](https://ads.yandex.com/helpcenter/en/dev/android/quick-start) automatically. Allow access to `https://ads.maven.yandex.net/` if your build environment restricts outbound connections.
+
+On iOS, [Package.swift](../../Package.swift) pins the [official Yandex SDK](https://github.com/yandexmobile/yandex-ads-sdk-ios/tree/8.8.1). If the app also uses AppMetrica, use 7.x through Swift Package Manager. Avoid linking the same SDK through CocoaPods as well.
+
+Cordova iOS 8.2.0 can create an empty `Podfile` when removing a plugin. If the project has a `Podfile`, Cordova requires CocoaPods 1.16+ during preparation.
 
 Existing SDK 7 applications: see [Migration 7 → 8 version](MIGRATION.md).
 

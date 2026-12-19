@@ -4,7 +4,7 @@
 
 ## Запуск
 
-Нужны Node.js 22.19+ в ветке 22.x или 24+, npm 10+, стандартное окружение Cordova. Android: JDK, Gradle, SDK и запущенный эмулятор с интернетом. iOS: macOS, Xcode с установленным runtime iPhone Simulator и CocoaPods.
+Нужны Node.js 22.19+ в ветке 22.x или 24+, npm 10+ и стандартное окружение Cordova. Для Android нужны JDK, Gradle, SDK и запущенный эмулятор с интернетом. Для iOS нужны macOS, Cordova iOS 8.2.0+ и Xcode со Swift Package Manager и установленным runtime iPhone Simulator.
 
 ```bash
 npm install
@@ -49,4 +49,4 @@ Appium сохраняет скриншоты и XML нативного инте�
 
 [Workflow](../../.github/workflows/integration.yml) запускает Android на API 35 и iOS на macOS 26. Запуск предусмотрен в pull request, при push в `master`/`main` и вручную. При ручном запуске можно указать regex имён сценариев. Артефакты сохраняются и при ошибке, секреты и production ad IDs не нужны.
 
-`npm run test:install -- android|ios` отдельно проверяет установку, переустановку и нативную сборку с неизменным `config.xml` приложения; это не проверка работающей рекламы.
+`npm run test:install -- android|ios` отдельно проверяет установку, переустановку и нативную сборку с неизменным `config.xml` приложения. Для переустановки на Cordova iOS 8.2.0 нужен CocoaPods 1.16+, поскольку при удалении плагина Cordova создаёт пустой `Podfile`.

@@ -1,3 +1,4 @@
+import Cordova
 import YandexMobileAds
 
 let EVENT_REWARDED_DID_LOAD = "rewardedDidLoad"

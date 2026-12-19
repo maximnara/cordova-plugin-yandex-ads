@@ -1,3 +1,4 @@
+import Cordova
 import YandexMobileAds
 
 let EVENT_INTERSTITIAL_DID_LOAD = "interstitialDidLoad"

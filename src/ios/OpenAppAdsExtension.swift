@@ -1,3 +1,4 @@
+import Cordova
 import YandexMobileAds
 
 let EVENT_APP_OPEN_DID_DISMISS = "appOpenDidDismiss"

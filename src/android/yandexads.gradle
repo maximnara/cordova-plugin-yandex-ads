@@ -12,6 +12,16 @@ buildscript {
 
 apply plugin: 'org.jetbrains.kotlin.android'
 
+repositories {
+    maven {
+        url = uri('https://ads.maven.yandex.net/')
+        content {
+            includeGroup('com.yandex.android')
+            includeGroupAndSubgroups('com.yandex.ads')
+        }
+    }
+}
+
 android {
     kotlinOptions {
         jvmTarget = cordovaConfig.KOTLIN_JVM_TARGET ?: cordovaConfig.JAVA_TARGET_COMPATIBILITY.toString()
@@ -19,6 +29,6 @@ android {
 }
 
 dependencies {
-    implementation 'com.yandex.android:mobileads:8.6.0'
+    implementation 'com.yandex.android:mobileads:8.8.0'
     implementation 'com.google.android.exoplayer:exoplayer:2.18.1'
 }

@@ -1,6 +1,6 @@
 # Yandex Ads for Cordova
 
-Cordova plugin for Yandex Mobile Ads SDK **8.6.0** on Android and iOS.
+Cordova plugin for Yandex Mobile Ads SDK **8.8.0** on Android and **8.8.1** on iOS.
 
 [![npm version](https://img.shields.io/npm/v/cordova-plugin-yandex-ads)](https://www.npmjs.com/package/cordova-plugin-yandex-ads)
 [![npm downloads](https://img.shields.io/npm/dt/cordova-plugin-yandex-ads)](https://www.npmjs.com/package/cordova-plugin-yandex-ads)
@@ -30,7 +30,7 @@ Run from your Cordova application directory:
 cordova plugin add cordova-plugin-yandex-ads
 ```
 
-Use Cordova CLI 13+ and Cordova Android 15+ with the standard platform toolchain. Kotlin and the iOS deployment target are configured by the plugin; a new application needs no custom build preferences or helper scripts.
+Use Cordova CLI 13+ with Cordova Android 15+ or Cordova iOS 8.2.0+. The plugin enables Kotlin on Android and uses Swift Package Manager on iOS 15+. New applications need no custom build preferences or helper scripts.
 
 See the [English documentation](docs/en/README.md) for platform requirements and usage, or the [migration guide](docs/en/MIGRATION.md) when upgrading from SDK 7.
 

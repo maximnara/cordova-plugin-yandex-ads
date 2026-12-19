@@ -28,7 +28,6 @@ All notable changes to this project will be documented in this file.
 * Resolve Android `hideFeed()` and run Feed operations on the UI thread.
 * Release custom InStream player resources when hiding/reloading the format.
 * Remove Android manifest entries for activities not supplied by the plugin; the existing MainActivity hook handles D-pad navigation.
-* Use CocoaPods alone to link the iOS SDK, without a duplicate framework entry.
 
 # Version 2.0.0
 

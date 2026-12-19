@@ -34,14 +34,20 @@ cordova plugin add cordova-plugin-yandex-ads
 
 ## Требования
 
-Плагин использует Yandex Mobile Ads **8.6.0** на Android и iOS.
+Плагин использует Yandex Mobile Ads **8.8.0** на Android и **8.8.1** на iOS.
 
 | Платформа | Требования |
 | --- | --- |
 | Android | Cordova Android 15+ и стандартное окружение этой платформы: Android SDK, JDK и Gradle |
-| iOS | Cordova iOS 7.0.1+ (рекомендуется 8.x), iOS 15+, рекомендуется Xcode 26.2+, CocoaPods |
+| iOS | Cordova iOS 8.2.0+, iOS 15+, Xcode со Swift Package Manager (рекомендуется Xcode 26.2+) |
 
 Используйте Cordova CLI 13+ и поддерживаемую версию Node.js. Плагин сам подключает Kotlin версии, поставляемой с Cordova, и настраивает deployment target iOS. Для нового проекта не нужны дополнительные build preferences или вспомогательные скрипты приложения.
+
+Для Android плагин автоматически подключает [Maven-репозиторий Яндекса](https://ads.yandex.com/helpcenter/ru/dev/android/quick-start). Если в среде сборки ограничен доступ к сети, разрешите обращения к `https://ads.maven.yandex.net/`.
+
+На iOS версия [официального SDK Яндекса](https://github.com/yandexmobile/yandex-ads-sdk-ios/tree/8.8.1) закреплена в [Package.swift](../../Package.swift). Если приложение отдельно использует AppMetrica, подключайте версию 7.x через Swift Package Manager. Избегайте повторного подключения тех же библиотек через CocoaPods.
+
+При удалении плагина Cordova iOS 8.2.0 может создать пустой `Podfile`. Если в проекте есть `Podfile`, для `cordova prepare` потребуется CocoaPods 1.16+.
 
 Для существующих приложений с SDK 7: [Миграция 7 → 8](MIGRATION.md).
 

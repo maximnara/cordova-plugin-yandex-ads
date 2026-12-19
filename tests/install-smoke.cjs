@@ -28,13 +28,24 @@ try {
     // Cordova's local-plugin resolver accepts a directory, not a .tgz path.
     execFileSync('tar', ['-xzf', path.join(temp, pack[0].filename), '-C', temp]);
     cordova(['plugin', 'add', path.join(temp, 'package')]);
+    if (platforms.includes('ios')) {
+        // cordova-ios 8.2.0 creates an empty Podfile when removing any plugin.
+        assert(!fs.existsSync(path.join(app, 'platforms/ios/Podfile')), 'A fresh iOS install should use Swift Package Manager alone');
+    }
     // Updating a local plugin must also work without resetting the platforms.
     cordova(['plugin', 'remove', 'cordova-plugin-yandex-ads', '--nosave']);
     cordova(['plugin', 'add', path.join(temp, 'package'), '--nosave']);
     for (const platform of platforms) {
         cordova(['build', platform, '--debug', ...(platform === 'ios' ? ['--emulator'] : [])]);
         if (platform === 'ios') {
-            const info = path.join(app, 'platforms/ios/build/Debug-iphonesimulator/YandexInstallTest.app/Info.plist');
+            const ios = path.join(app, 'platforms/ios');
+            const bundle = path.join(ios, 'build/Debug-iphonesimulator/YandexInstallTest.app');
+            const resources = fs.readdirSync(bundle).find(name => name.endsWith('YandexMobileAdsWrapper.bundle'));
+            assert(resources && fs.existsSync(path.join(bundle, resources, 'Assets.car')), 'Missing Yandex ad resources');
+            assert(fs.existsSync(path.join(bundle, 'Frameworks/YandexMobileAds.framework/PrivacyInfo.xcprivacy')), 'Missing Yandex privacy manifest');
+            const info = path.join(bundle, 'Info.plist');
+            const minOS = execFileSync('plutil', ['-extract', 'MinimumOSVersion', 'raw', info], { encoding: 'utf8' });
+            assert(Number.parseFloat(minOS) >= 15, 'The built app must require at least iOS 15');
             const networks = JSON.parse(execFileSync('plutil', ['-extract', 'SKAdNetworkItems', 'json', '-o', '-', info], { encoding: 'utf8' }));
             const actualIds = networks.map(item => item.SKAdNetworkIdentifier);
             const expectedIds = [...fs.readFileSync(path.join(root, 'plugin.xml'), 'utf8').matchAll(/<string>([a-z0-9]{10}\.skadnetwork)<\/string>/g)].map(match => match[1]);

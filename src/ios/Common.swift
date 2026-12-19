@@ -1,3 +1,4 @@
+import Cordova
 import Foundation
 
 extension YandexAdsPlugin {
@@ -8,7 +9,7 @@ extension YandexAdsPlugin {
     
     public func sendResult(command: CDVInvokedUrlCommand) {
         let pluginResult = CDVPluginResult(
-          status: CDVCommandStatus_OK
+          status: .ok
         )
 
         self.commandDelegate!.send(
@@ -27,7 +28,7 @@ extension YandexAdsPlugin {
         ] as [String : Any];
 
         let pluginResult = CDVPluginResult(
-          status: CDVCommandStatus_ERROR,
+          status: .error,
           messageAs: errorObj
         )
         

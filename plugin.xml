@@ -14,14 +14,13 @@
     <engines>
         <engine name="cordova" version=">=13.0.0" />
         <engine name="cordova-android" version=">=15.0.0" />
-        <engine name="cordova-ios" version=">=7.0.1" />
+        <engine name="cordova-ios" version=">=8.2.0" />
     </engines>
 
-    <!-- Hook для автоматического копирования MainActivity с поддержкой D-pad -->
-    <hook type="after_platform_add" src="hooks/copy_dpad_mainactivity.js" />
-    <hook type="after_plugin_install" src="hooks/copy_dpad_mainactivity.js" />
-
     <platform name="android">
+        <!-- Hook для автоматического копирования MainActivity с поддержкой D-pad -->
+        <hook type="after_platform_add" src="hooks/copy_dpad_mainactivity.js" />
+        <hook type="after_plugin_install" src="hooks/copy_dpad_mainactivity.js" />
 
         <config-file target="res/xml/config.xml" parent="/*">
             <feature name="YandexAdsPlugin">
@@ -50,15 +49,12 @@
         <resource-file src="src/android/jc.mp4" target="res/raw/jc.mp4" />
     </platform>
 
-    <platform name="ios">
+    <platform name="ios" package="swift">
         <config-file target="config.xml" parent="/*">
             <feature name="YandexAdsPlugin">
                 <param name="ios-package" value="YandexAdsPlugin" />
             </feature>
-            <preference name="SwiftVersion" value="5.0" />
             <preference name="deployment-target" value="15.0" />
-            <preference name="IPHONEOS_DEPLOYMENT_TARGET" value="15.0" />
-            <preference name="ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES" value="YES" />
         </config-file>
 
         <!-- Yandex SKAdNetwork list, snapshot 2026-11-01.
@@ -979,23 +975,6 @@
                 </dict>
             </array>
         </config-file>
-
-        <source-file src="src/ios/Common.swift" />
-        <source-file src="src/ios/OpenAppAdsExtension.swift" />
-        <source-file src="src/ios/BannerAdsExtension.swift" />
-        <source-file src="src/ios/InterstitialAdsExtension.swift" />
-        <source-file src="src/ios/RewardedAdsExtension.swift" />
-        <source-file src="src/ios/YandexAdsPlugin.swift" />
-        <header-file src="src/ios/YandexAdsPlugin.h" />
-
-        <podspec>
-            <config>
-                <source url="https://cdn.cocoapods.org/"/>
-            </config>
-            <pods use-frameworks="true">
-                <pod name="YandexMobileAds" spec="8.6.0" />
-            </pods>
-        </podspec>
 
     </platform>
 </plugin>
